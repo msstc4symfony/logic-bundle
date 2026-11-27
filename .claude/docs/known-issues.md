@@ -43,9 +43,9 @@
 
 Kernel-тесты мостов (`metrics-`, `profiling-`, `tracing-bridge-logic`: `tests/Integration/KernelBridgeTest.php`) и
 showcase (`apps/orders/tests/Integration/CreateOrderActionWiringTest.php`) проверяют порядок middleware
-рефлексией по `ActionPipeline::$middlewares` и ссылаются на `LoggingMiddleware`. Оба вне Public API (в 2.0 станут
-`@internal`): их переименование или смена приватного поля в миноре сломает эти тесты, а не код потребителей. Перед такой правкой —
-grep по соседним репозиториям; публичного способа узнать порядок middleware пока нет.
+через `MiddlewareChainInterface::middlewares()` (с 2.1.0; до этого — рефлексией по приватному
+`ActionPipeline::$middlewares`) и ссылаются на `LoggingMiddleware` (`@internal`): его переименование сломает эти тесты,
+а не код потребителей — перед такой правкой grep по соседним репозиториям.
 
 ## Roave BC check: новая пометка `@internal` — поломка
 
