@@ -5,10 +5,13 @@ declare(strict_types=1);
 namespace Msstc4Symfony\LogicBundle\Test\Fixtures;
 
 use Override;
-use Psr\Container\ContainerInterface;
 use RuntimeException;
+use Symfony\Contracts\Service\ServiceProviderInterface;
 
-final readonly class ArrayContainer implements ContainerInterface
+/**
+ * @implements ServiceProviderInterface<object>
+ */
+final readonly class ArrayServiceProvider implements ServiceProviderInterface
 {
     /**
      * @param array<string, object> $services
@@ -27,5 +30,11 @@ final readonly class ArrayContainer implements ContainerInterface
     public function has(string $id): bool
     {
         return isset($this->services[$id]);
+    }
+
+    #[Override]
+    public function getProvidedServices(): array
+    {
+        return array_map(static fn (object $service): string => $service::class, $this->services);
     }
 }

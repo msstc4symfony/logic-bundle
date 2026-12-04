@@ -11,7 +11,7 @@ use Msstc4Symfony\LogicBundle\Application\Lock\ActionNameKeyBuilder;
 use Msstc4Symfony\LogicBundle\Application\Lock\LockConflictException;
 use Msstc4Symfony\LogicBundle\Application\Pipeline\ActionContext;
 use Msstc4Symfony\LogicBundle\Infrastructure\Lock\LockMiddleware;
-use Msstc4Symfony\LogicBundle\Test\Fixtures\ArrayContainer;
+use Msstc4Symfony\LogicBundle\Test\Fixtures\ArrayServiceProvider;
 use Msstc4Symfony\LogicBundle\Test\Fixtures\CountingStore;
 use Msstc4Symfony\LogicBundle\Test\Fixtures\EchoAction;
 use Msstc4Symfony\LogicBundle\Test\Fixtures\FixtureInput;
@@ -74,7 +74,7 @@ final class LockMiddlewareTest extends TestCase
     public function testWaitsTheRetryDelayBetweenAttempts(): void
     {
         $profiles = ['short' => ['ttl' => 5, 'retry_count' => 2, 'retry_delay_ms' => 20]];
-        $middleware = new LockMiddleware(new LockFactory(new CountingStore(conflictOnSave: true)), new ArrayContainer([ActionNameKeyBuilder::class => new ActionNameKeyBuilder()]), $profiles, 'short', new RecordingLogger());
+        $middleware = new LockMiddleware(new LockFactory(new CountingStore(conflictOnSave: true)), new ArrayServiceProvider([ActionNameKeyBuilder::class => new ActionNameKeyBuilder()]), $profiles, 'short', new RecordingLogger());
         $start = hrtime(true);
 
         try {
@@ -137,7 +137,7 @@ final class LockMiddlewareTest extends TestCase
 
     public function testUnknownProfileIsALogicError(): void
     {
-        $middleware = new LockMiddleware(new LockFactory(new InMemoryStore()), new ArrayContainer([ActionNameKeyBuilder::class => new ActionNameKeyBuilder()]), [], 'short', new RecordingLogger());
+        $middleware = new LockMiddleware(new LockFactory(new InMemoryStore()), new ArrayServiceProvider([ActionNameKeyBuilder::class => new ActionNameKeyBuilder()]), [], 'short', new RecordingLogger());
 
         $this->expectException(LogicException::class);
         $middleware->handle(new FixtureInput(), ActionContext::of(LockableEchoAction::class), static fn (InputInterface $input): OutputInterface => new FixtureOutput(''));
@@ -147,7 +147,7 @@ final class LockMiddlewareTest extends TestCase
     {
         return new LockMiddleware(
             $store instanceof LockFactory ? $store : new LockFactory($store),
-            new ArrayContainer([ActionNameKeyBuilder::class => new ActionNameKeyBuilder()]),
+            new ArrayServiceProvider([ActionNameKeyBuilder::class => new ActionNameKeyBuilder()]),
             self::PROFILES,
             'short',
             $logger ?? new RecordingLogger(),

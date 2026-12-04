@@ -16,11 +16,11 @@ use Msstc4Symfony\LogicBundle\Application\Pipeline\ActionContext;
 use Msstc4Symfony\LogicBundle\Application\Pipeline\ActionMiddlewareInterface;
 use Msstc4Symfony\LogicBundle\Application\Pipeline\Attribute\AsActionMiddleware;
 use Override;
-use Psr\Container\ContainerInterface;
 use Psr\Log\LoggerInterface;
 use Symfony\Component\Lock\Exception\LockConflictedException;
 use Symfony\Component\Lock\LockFactory;
 use Symfony\Component\Lock\LockInterface;
+use Symfony\Contracts\Service\ServiceProviderInterface;
 use Throwable;
 
 /**
@@ -37,13 +37,13 @@ final readonly class LockMiddleware implements ActionMiddlewareInterface
     private array $profiles;
 
     /**
-     * @param ContainerInterface $keyBuilders KeyBuilderInterface services by the ids named in #[LockableAction]
+     * @param ServiceProviderInterface<object> $keyBuilders KeyBuilderInterface services by the ids named in #[LockableAction]
      * @param array<string, LockProfileSpec> $profiles
      * @param non-empty-string $defaultProfile
      */
     public function __construct(
         private LockFactory $factory,
-        private ContainerInterface $keyBuilders,
+        private ServiceProviderInterface $keyBuilders,
         array $profiles,
         private string $defaultProfile,
         private LoggerInterface $logger,

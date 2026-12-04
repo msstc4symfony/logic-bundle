@@ -52,3 +52,9 @@ showcase (`apps/orders/tests/Integration/CreateOrderActionWiringTest.php`) пр�
 Roave сообщает `<Class> was marked "@internal"` для каждого ранее публичного класса, получившего `@internal`.
 Помечать можно только в мажоре (спек этапа B, п. 4.3); в 1.3.0 пометка была откатана после красного CI 2026-10-19 UTC.
 
+
+## msstc4php/phpstan-rules (2026-12-04 UTC)
+
+- `Psr\Container\ContainerInterface` is forbidden outside `src/DependencyInjection/**` (service locator rule). A keyed
+  locator built with `ServiceLocatorTagPass::register()` is typed `Symfony\Contracts\Service\ServiceProviderInterface<T>`
+  instead: the `ServiceLocator` satisfies it, the full container does not. `symfony/service-contracts` is a direct require.
