@@ -22,7 +22,7 @@ concurrency:
 
 jobs:
   standard:
-    uses: msstc4symfony/bundle-standard/.github/workflows/php-bundle.yml@v4.5.0
+    uses: msstc4symfony/bundle-standard/.github/workflows/php-bundle.yml@v4.5.1
     with:
       extensions: 'mbstring, xml, ctype, iconv, intl, json'
       # Measured MSI 93.23 % on 2026-10-09 UTC, minus a margin for noise.
